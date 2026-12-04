@@ -1,0 +1,325 @@
+:root {
+    --fundo: #101014;
+    --cartao: #202024;
+    --campo: #2a2a2e;
+    --destaque: #0078f2;
+    --destaque-escuro: #0066d1;
+    --texto: #ffffff;
+    --texto-suave: #a0a0a8;
+    --sucesso: #3ddc84;
+    --erro: #ff5c6c;
+    --info: #66c0f4;
+    --borda: #36363c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", "Motiva Sans", Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    background-image: radial-gradient(ellipse at top, #1b2433 0%, var(--fundo) 55%);
+    background-attachment: fixed;
+    color: var(--texto);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização da Barra superior ---------- */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    height: 64px;
+    background-color: rgba(18, 18, 22, 0.95);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+}
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto);
+}
+.topo nav {
+    display: flex;
+    height: 100%;
+}
+.topo nav a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: var(--texto-suave);
+    text-decoration: none;
+    margin-left: 8px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.topo nav a:hover,
+.topo nav a.ativo {
+    color: var(--texto);
+}
+.topo nav a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.topo nav a.ativo {
+    border-bottom-color: var(--destaque);
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização da Estrutura da página ---------- */
+.pagina {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.cabecalho-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borda);
+}
+h1 {
+    color: var(--texto);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--info);
+    margin-bottom: 18px;
+}
+
+.cartao {
+    background-color: var(--cartao);
+    padding: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    margin-bottom: 24px;
+}
+.cartao.estreito {
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização dos Formulários ---------- */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--texto-suave);
+}
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    background-color: var(--campo);
+    color: var(--texto);
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 3px rgba(0, 120, 242, 0.25);
+}
+input::placeholder {
+    color: #6c6c74;
+}
+.campo-erro {
+    color: var(--erro);
+    font-size: 13px;
+    margin-top: -12px;
+    margin-bottom: 14px;
+    min-height: 0;
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização dos Botões ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--destaque);
+    color: var(--texto);
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.1s;
+}
+.btn:hover {
+    background-color: var(--destaque-escuro);
+}
+.btn:active {
+    transform: translateY(1px);
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn-bloco {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+}
+.btn-secundario {
+    background-color: transparent;
+    border: 1px solid #5a5a62;
+    color: var(--texto);
+}
+.btn-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.btn-perigo {
+    background-color: #c62f3b;
+}
+.btn-perigo:hover {
+    background-color: #a52530;
+}
+.btn-pequeno {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização das Mensagens (o JavaScript troca a classe) ---------- */
+.mensagem {
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    text-align: center;
+    border-left: 4px solid transparent;
+}
+.mensagem:empty {
+    display: none;
+}
+.mensagem.sucesso {
+    background-color: rgba(61, 220, 132, 0.12);
+    color: var(--sucesso);
+    border-left-color: var(--sucesso);
+}
+.mensagem.erro {
+    background-color: rgba(255, 92, 108, 0.12);
+    color: var(--erro);
+    border-left-color: var(--erro);
+}
+.mensagem.info {
+    background-color: rgba(102, 192, 244, 0.12);
+    color: var(--info);
+    border-left-color: var(--info);
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização da Tabela de jogos ---------- */
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cartao);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.tabela th {
+    background-color: #17171b;
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-align: left;
+    padding: 14px;
+}
+.tabela td {
+    padding: 14px;
+    border-top: 1px solid var(--borda);
+    font-size: 15px;
+}
+.tabela tbody tr {
+    transition: background-color 0.15s;
+}
+.tabela tbody tr:hover {
+    background-color: #2a2d36;
+}
+.tabela .direita {
+    text-align: right;
+}
+.tabela .acoes {
+    white-space: nowrap;
+}
+.tabela .acoes .btn {
+    margin-right: 6px;
+}
+
+/* ---------- CASO QUEIRA - Troque aqui a personalização da Lista de plataformas ---------- */
+.lista {
+    list-style: none;
+}
+.lista li {
+    background-color: var(--campo);
+    padding: 12px 14px;
+    border-radius: 4px;
+    border-left: 3px solid var(--destaque);
+    margin-bottom: 10px;
+    transition: background-color 0.15s, transform 0.15s;
+}
+.lista li:hover {
+    background-color: #34343a;
+    transform: translateX(2px);
+}
+.contador {
+    color: var(--texto-suave);
+    font-size: 14px;
+    font-weight: normal;
+}
+
+@media (max-width: 720px) {
+    .duas-colunas {
+        grid-template-columns: 1fr;
+    }
+    .topo {
+        padding: 0 16px;
+    }
+    .topo nav a {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}
